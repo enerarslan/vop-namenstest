@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Kommt mein Name durch? · Empfängerüberprüfung</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <p class="kicker">Empfängerüberprüfung &nbsp; / &nbsp; VOP</p>
+      <h1>Kommt mein Name durch?</h1>
+      <p>Vergleiche sechs Regeln für Überweisungen. Eine echte Bank kann anders entscheiden.</p>
+    </div>
+    <svg viewBox="0 0 170 110" width="170" aria-hidden="true">
+      <g transform="rotate(-9 64 54)">
+        <rect x="7" y="12" width="102" height="72" rx="6" fill="#e1eee9" stroke="#146b60"/>
+        <path d="M20 27h39 M20 33h24" stroke="#146b60" stroke-width="2"/>
+        <text x="28" y="72" font-size="44" fill="#146b60">ü</text>
+      </g>
+      <g transform="rotate(7 109 69)">
+        <rect x="60" y="27" width="102" height="72" rx="6" fill="#fffdf8" stroke="#183848"/>
+        <path d="M73 40h39 M73 46h24" stroke="#183848" stroke-width="2"/>
+        <text x="91" y="84" font-size="41" fill="#183848">ue</text>
+        <path d="M112 89h18" stroke="#bb572d" stroke-width="3"/>
+      </g>
+    </svg>
+  </header>
+
+  <section class="panel" aria-label="Namen eingeben">
+    <div class="inputs">
+      <label>Name auf dem Konto
+        <input id="account" value="Anna Müller" maxlength="90" autocomplete="off" spellcheck="false">
+      </label>
+      <label>Name in der Überweisung
+        <input id="entry" value="Anna Mueller" maxlength="90" autocomplete="off" spellcheck="false">
+      </label>
+    </div>
+    <div id="examples" aria-label="Beispielpaare">
+      <span>Beispiele</span>
+      <button data-pair="Anna Müller|Anna Mueller">Müller / Mueller</button>
+      <button data-pair="Paul Bauer|Paul Baur">Bauer / Baur</button>
+      <button data-pair="Jörg Bauer|Joerg Bauer">Jörg / Joerg</button>
+      <button data-pair="Ayşe Yılmaz|Ayse Yilmaz">Ayşe Yılmaz</button>
+      <button data-pair="Łukasz Dąbrowski|Lukasz Dabrowski">Łukasz Dąbrowski</button>
+      <button data-pair="Jürgen Müller|Müller, Jürgen">Reihenfolge</button>
+    </div>
+  </section>
+  <p class="privacy"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+    <rect x="1.5" y="7" width="11" height="8" rx="2"/><path d="M4 7V4a3 3 0 0 1 6 0v3"/></svg>
+    Die Namen bleiben in diesem Browser. Die Seite verschickt keine Eingaben.</p>
+
+  <section aria-labelledby="heading">
+    <h2 id="heading">So entscheiden die Regeln</h2>
+    <p>Oben steht der bereinigte Kontoname, darunter die Eingabe. <mark>Markiert</mark> sind die Unterschiede.</p>
+    <p id="status" role="status">Python wird im Browser geladen …</p>
+    <noscript>Bitte JavaScript aktivieren, um den Vergleich zu starten.</noscript>
+    <div id="results"></div>
+  </section>
+  <footer>
+    <details>
+      <summary>Wann gilt ein Name als ähnlich?</summary>
+      <p>Nur Match zählt hier als Treffer. Close Match ist ein Hinweis, No Match eine Abweichung außerhalb der Toleranz.
+      Für Close Match darf sich ein Namensteil unterscheiden. Ab drei Zeichen je Schreibweise genügt ein einzelner
+      Eingriff, ein Buchstabentausch oder ph/f. Ab acht Zeichen sind zwei Eingriffe erlaubt.
+      Auch die passende Initiale mit vollem Nachnamen zählt.</p>
+      <p>„EPC v1.0“ ist eine Auslegung von EPC288-23 für natürliche Personen.
+      Das Modell entfernt Akzente und liest aa und ae als a, oe als o und ee als e.
+      Der EPC nennt auch ø → o. Die Zuordnungen ı → i, ł → l, đ → d und ß → ss sowie die Schwellen
+      sind Modellannahmen. „Nur die Beispiele“ zeigt, was eine abschließende Liste ändern würde.</p>
+      <p>Der Test prüft keine IBAN und kennt keine Kontodaten.</p>
+    </details>
+    <a href="rules.py">Python-Regeln ansehen</a>
+  </footer>
+</main>
+</body>
+</html>
